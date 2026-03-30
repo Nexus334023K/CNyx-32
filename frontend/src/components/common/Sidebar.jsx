@@ -71,13 +71,25 @@ const Sidebar = ({ isOpen, onClose }) => {
       {/* Sidebar */}
       <aside
         className={`
-        fixed md:sticky top-0 left-0 h-screen w-64 bg-white border-r border-gray-200 overflow-y-auto
-        transition-transform duration-300 z-40
-        ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-        md:h-[calc(100vh-64px)] md:top-16
+        fixed md:sticky top-0 left-0 h-screen w-72 bg-white/80 backdrop-blur-xl border-r border-slate-200/50 overflow-y-auto
+        transition-all duration-500 ease-in-out z-40
+        ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full md:translate-x-0'}
+        md:h-[calc(100vh-80px)] md:top-20 md:m-4 md:rounded-3xl md:shadow-[0_8px_30px_rgb(0,0,0,0.04)]
       `}
       >
-        <nav className="p-4 space-y-2">
+        <div className="p-6 mb-2">
+          <div className="flex items-center gap-3 px-2">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg">
+              <Zap className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="font-bold text-slate-900 leading-tight">CodeNyx</h2>
+              <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Education Equity</p>
+            </div>
+          </div>
+        </div>
+
+        <nav className="px-4 pb-6 space-y-1.5">
           {items.map((item) => {
             const Icon = item.icon
             const active = isActive(item.href)
@@ -88,37 +100,50 @@ const Sidebar = ({ isOpen, onClose }) => {
                 to={item.href}
                 onClick={onClose}
                 className={`
-                  flex items-center gap-3 px-4 py-3 rounded-lg transition-all
+                  flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 group
                   ${
                     active
-                      ? 'bg-primary-50 text-primary-600 font-semibold border-l-4 border-primary-600'
-                      : 'text-gray-700 hover:bg-gray-50'
+                      ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-200 font-semibold translate-x-1'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-blue-600 hover:translate-x-1'
                   }
                 `}
               >
-                <Icon className="w-5 h-5 flex-shrink-0" />
-                <span className="flex-1">{item.label}</span>
+                <div className={`
+                  p-1.5 rounded-lg transition-colors
+                  ${active ? 'bg-white/20' : 'bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-blue-600'}
+                `}>
+                  <Icon className="w-4.5 h-4.5 flex-shrink-0" />
+                </div>
+                <span className="text-sm tracking-wide">{item.label}</span>
+                {active && (
+                  <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></div>
+                )}
               </Link>
             )
           })}
 
-          {/* Divider */}
-          <div className="my-4 border-t border-gray-200"></div>
+          <div className="pt-6 pb-2 px-4">
+            <div className="h-px bg-slate-100 w-full"></div>
+          </div>
 
-          {/* Settings at bottom */}
           <Link
             to="/settings"
             onClick={onClose}
             className={`
-              flex items-center gap-3 px-4 py-3 rounded-lg transition-all
+              flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 group
               ${isActive('/settings')
-                ? 'bg-primary-50 text-primary-600 font-semibold border-l-4 border-primary-600'
-                : 'text-gray-700 hover:bg-gray-50'
+                ? 'bg-gradient-to-r from-slate-800 to-slate-700 text-white shadow-lg shadow-slate-200 font-semibold'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 hover:translate-x-1'
               }
             `}
           >
-            <Settings className="w-5 h-5 flex-shrink-0" />
-            <span className="flex-1">Settings</span>
+            <div className={`
+              p-1.5 rounded-lg transition-colors
+              ${isActive('/settings') ? 'bg-white/20' : 'bg-slate-100 group-hover:bg-slate-200 text-slate-400 group-hover:text-slate-600'}
+            `}>
+              <Settings className="w-4.5 h-4.5 flex-shrink-0" />
+            </div>
+            <span className="text-sm tracking-wide">Settings</span>
           </Link>
         </nav>
       </aside>
